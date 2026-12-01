@@ -1,4 +1,4 @@
-
+import Sudoku from "./sudoku/Sudoku";
 import './App.css'
 
 type Project = {
@@ -41,6 +41,7 @@ const skills = [
 function App() {
   return (
     <div className="site">
+      <Sudoku />
       <header className="navbar">
         <div className="nav-container">
           <a href="#home" className="logo">
