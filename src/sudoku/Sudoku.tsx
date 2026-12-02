@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { generatePuzzle, copyBoard } from "./sudokuLogic";
 import "./Sudoku.css";
+import hintIcon from "../assets/website.png";
 export default function Sudoku() {
 
     const [game, setGame] = useState(() => generatePuzzle(40));
@@ -37,6 +38,11 @@ function newGame() {
 
     setGame(newPuzzle);
     setBoard(copyBoard(newPuzzle.puzzle));
+    setSelected(null);
+    setMessage("");
+}
+function clearBoard(){
+    setBoard(copyBoard(game.puzzle));
     setSelected(null);
     setMessage("");
 }
@@ -201,11 +207,15 @@ useEffect(() => {
         >
             {num}
         </button>
+        
     ))}
-
-        <button onClick={() => enterNumber(0)}>
-        Erase
+     <button
+        className="erase-button"
+        onClick={() => enterNumber(0)}
+    >
+        X
     </button>
+
 
 </div>
 
@@ -213,11 +223,15 @@ useEffect(() => {
 
     <button onClick={newGame}>New Game</button>
 
-    <button onClick={giveHint}>Hint</button>
+    <button onClick={giveHint} className ="hint-button" >
+        <img src={hintIcon} alt="" />
+    </button>
 
     <button onClick={checkBoard}>Check</button>
 
     <button onClick={revealSolution}>Solve</button>
+    
+    <button onClick={clearBoard}>Clear All</button>
 
 </div>
 

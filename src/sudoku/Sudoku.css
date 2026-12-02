@@ -50,7 +50,7 @@
 }
 .sudoku-numpad {
     display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 5px;
     margin-top: 20px;
 }
@@ -66,15 +66,17 @@
     cursor: pointer;
     transition: 0.2s;
 }
+.sudoku-numpad .erase-button {
+    grid-column: auto;
+
+}
 
 .sudoku-numpad button:hover {
     background: #6d28d9;
     color: white;
 }
 
-.sudoku-numpad button:last-child {
-    grid-column: 1 / -1;
-}
+
 .sudoku-controls {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -85,6 +87,7 @@
 .sudoku-controls button {
     padding: 12px;
     background: #292339;
+    font-size: 14px;
     color: #c4b5fd;
     border: 1px solid #7c3aed;
     border-radius: 8px;
@@ -96,4 +99,16 @@
     background: #6d28d9;
     color: white;
     box-shadow: 0 0 12px #7c3aed66;
+}
+
+.hint-button img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.hint-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
